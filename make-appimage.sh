@@ -17,10 +17,18 @@ export DESKTOP=/usr/share/applications/org.kde.marknote.desktop
 export STARTUPWMCLASS=org.kde.marknote
 export DEPLOY_KF=1
 
+# Keep only the Hunspell Sonnet backend. The aspell, hspell and voikko
+# plugins link against optional libraries we do not install, and
+# quick-sharun also deploys this whole directory because DEPLOY_KF=1.
+rm -f /usr/lib/qt6/plugins/kf6/sonnet/sonnet_aspell.so \
+      /usr/lib/qt6/plugins/kf6/sonnet/sonnet_hspell.so \
+      /usr/lib/qt6/plugins/kf6/sonnet/sonnet_voikko.so
+
 # Deploy dependencies
 quick-sharun \
 	/usr/bin/marknote                 \
 	/usr/lib/qt6/plugins/kf6/sonnet/* \
+	/usr/share/hunspell               \
 	/usr/share/org.kde.syntax-highlighting
 
 # Turn AppDir into AppImage
